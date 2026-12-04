@@ -156,6 +156,14 @@ class BuscadorCorpus:
             if similitudes[i] >= minimo
         ]
 
+    def seccion(self, titulo: str):
+        """Chunk cuya sección empieza con `titulo` (sin acentos), o None."""
+        buscado = sin_acentos(titulo)
+        for chunk in self._chunks:
+            if sin_acentos(chunk["seccion"]).startswith(buscado):
+                return Fragmento(**chunk, similitud=1.0)
+        return None
+
 
 class FuenteDatos(ABC):
     """Datos vivos del sistema. La implementa la vista con el ORM; así el
@@ -315,6 +323,30 @@ def filtrar_productos(texto, productos, limite=5):
     return lista[:limite], encontrado, excluidos
 
 
+# ------------------------------------------------------ cadenas mencionadas
+
+# Palabras (sin acentos) con las que el comprador nombra cada cadena.
+MENCIONES_CADENA = {
+    "hielo_seco": ("hielo seco",),
+    "camion_refrigerado": ("camion", "unidad refrigerada"),
+    "hielera_gel": ("hielera", "gel"),
+    "bolsa_termica": ("bolsa",),
+}
+PIDE_LISTA = re.compile(
+    r"\b(cuales|cuantas|tipos?|opciones|lista|hay|existen|manejan|tienen|ofrecen)\b"
+)
+PIDE_COSTO = re.compile(r"\b(cuesta|cuestan|costo|cobran|precio|vale|pagar)\b")
+
+
+def cadena_mencionada(texto):
+    """Clave de la cadena que nombra el comprador («hielo seco» → hielo_seco)."""
+    texto_n = sin_acentos(texto)
+    for clave, palabras in MENCIONES_CADENA.items():
+        if any(re.search(rf"\b{p}", texto_n) for p in palabras):
+            return clave
+    return None
+
+
 # --------------------------------------------------------------- asistente
 
 SUGERENCIAS_INICIO = [
@@ -453,11 +485,27 @@ class Asistente:
 
     def _por_que_cadena(self, texto, folio, datos):
         if not folio:
-            general = self.buscador.buscar("corregido por reglas como se decide la cadena", k=1)
-            respuesta = self._pedir_folio("explicarte la cadena de TU pedido")
-            if general:
-                respuesta.respuesta = f"{general[0].texto} {respuesta.respuesta}"
-                respuesta.fuentes = [_fuente(f) for f in general]
+            # Sin folio no se sabe la decisión, pero sí se puede explicar
+            # para qué sirve la cadena que el comprador nombra.
+            clave = cadena_mencionada(texto)
+            if clave:
+                nombre = NOMBRE_CADENA[clave]
+                fragmentos = [self.buscador.seccion(nombre)]
+                if clave == "hielo_seco" and re.search(r"helad|nieve|paleta", sin_acentos(texto)):
+                    fragmentos.append(self.buscador.seccion("Helado con calor"))
+                pregunta = f"decirte por qué a TU pedido le tocó {nombre.lower()}"
+            else:
+                fragmentos = [
+                    self.buscador.seccion("Cómo se decide"),
+                    self.buscador.seccion("Corregido por reglas"),
+                ]
+                pregunta = "explicarte la cadena de TU pedido"
+            fragmentos = [f for f in fragmentos if f]
+            respuesta = self._pedir_folio(pregunta)
+            if fragmentos:
+                citado = " ".join(f.texto for f in fragmentos)
+                respuesta.respuesta = f"{citado} {respuesta.respuesta}"
+                respuesta.fuentes = [_fuente(f) for f in fragmentos]
             return respuesta
         pedido = datos.buscar_pedido(folio)
         if not pedido:
@@ -499,13 +547,31 @@ class Asistente:
         )
 
     def _pregunta_cadena(self, texto, folio, datos):
-        fragmentos = self.buscador.buscar(texto, k=2)
+        texto_n = sin_acentos(texto)
+        clave = cadena_mencionada(texto)
+        if clave:
+            # Pregunta por una cadena concreta: su descripción y, si pregunta
+            # por dinero, también su costo.
+            nombre = NOMBRE_CADENA[clave]
+            fragmentos = [self.buscador.seccion(nombre)]
+            if PIDE_COSTO.search(texto_n):
+                fragmentos.insert(0, self.buscador.seccion(f"Costo de la {nombre}")
+                                  or self.buscador.seccion(f"Costo del {nombre}"))
+        elif PIDE_LISTA.search(texto_n):
+            fragmentos = [self.buscador.seccion("Qué cadenas de frío hay")]
+        else:
+            fragmentos = self.buscador.buscar(texto, k=2)
+        fragmentos = [f for f in fragmentos if f]
+        if not fragmentos:
+            fragmentos = [self.buscador.seccion("Qué cadenas de frío hay")]
+            fragmentos = [f for f in fragmentos if f]
         partes = [f.texto for f in fragmentos]
-        partes.append(
-            "Para tu pedido concreto la cadena la decide el recomendador (modelo "
-            "+ reglas): arma tu carrito y llena los datos de entrega. Yo no elijo "
-            "la cadena."
-        )
+        # La aclaración solo si el chunk citado no la dice ya.
+        if not any(f.seccion.startswith("Cómo se decide") for f in fragmentos):
+            partes.append(
+                "La de tu pedido la elige el recomendador (modelo + reglas) al "
+                "llenar tu carrito y los datos de entrega."
+            )
         return RespuestaAsistente(
             intencion="", confianza=0, respuesta=" ".join(partes),
             accion="recomendar", fuentes=[_fuente(f) for f in fragmentos],

@@ -10,6 +10,15 @@ lo imposible (autonomía, peso, volumen y temperatura del producto). Para
 obtenerla arma tu carrito y llena los datos de entrega; el asistente no
 elige la cadena.
 
+## Qué cadenas de frío hay: tipos de empaque
+
+Manejamos 4 cadenas de frío (tipos de empaque): bolsa térmica (unos 30
+minutos, hasta 8 kg, solo refrigerados, sin costo extra), hielera con gel
+(unos 90 minutos, hasta 20 kg, para carne, mariscos y refrigerados), hielo
+seco (unas 4 horas, hasta 15 kg, mantiene congelado aunque haga calor, por
+ejemplo helado) y camión refrigerado (temperatura exacta sin límite
+práctico de tiempo, peso o volumen, para pedidos grandes o zonas lejanas).
+
 ## Bolsa térmica
 
 La bolsa térmica aluminizada sirve para trayectos cortos: aguanta unos 30
