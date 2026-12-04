@@ -1,0 +1,14 @@
+{
+  "distancia_km": 28,
+  "peso_kg": 4,
+  "volumen_l": 4.2,
+  "temp_requerida_c": 4,
+  "temperatura_ambiente_c": 30,
+  "num_articulos": 4,
+  "valor_mxn": 480,
+  "hora_salida": 10,
+  "contiene_helado": 0,
+  "categoria": "lacteos",
+  "zona_destino": "periferia",
+  "trafico": "alto"
+}

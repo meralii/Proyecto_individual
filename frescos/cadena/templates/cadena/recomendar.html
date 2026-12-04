@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recomendar cadena de frío</title>
+  <style>
+    :root {
+      --fondo: #f4f6f8;
+      --tarjeta: #ffffff;
+      --texto: #1a2332;
+      --muted: #5a6a7a;
+      --borde: #d5dde5;
+      --accento: #0b5e8a;
+      --accento-suave: #e6f1f8;
+      --aviso: #8a4500;
+      --aviso-suave: #fff4e8;
+      --error: #9b1c1c;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, sans-serif;
+      background: var(--fondo);
+      color: var(--texto);
+      line-height: 1.45;
+    }
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3rem;
+    }
+    h1 { margin: 0 0 0.35rem; font-size: 1.6rem; }
+    .intro { color: var(--muted); margin: 0 0 1.5rem; max-width: 46rem; }
+    form {
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 1.25rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem 1rem;
+    }
+    label {
+      display: flex;
+      flex-direction: column;
+      gap: 0.3rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    input, select {
+      font: inherit;
+      padding: 0.55rem 0.65rem;
+      border: 1px solid var(--borde);
+      border-radius: 6px;
+      background: #fff;
+    }
+    .ancho-completo { grid-column: 1 / -1; }
+    .acciones {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      align-items: center;
+      margin-top: 0.4rem;
+    }
+    button {
+      font: inherit;
+      font-weight: 600;
+      border: none;
+      border-radius: 6px;
+      padding: 0.65rem 1.1rem;
+      cursor: pointer;
+    }
+    button.primario { background: var(--accento); color: #fff; }
+    button.secundario { background: #e8eef3; color: var(--texto); }
+    button:disabled { opacity: 0.6; cursor: wait; }
+    #resultado {
+      margin-top: 1.25rem;
+      background: var(--tarjeta);
+      border: 1px solid var(--borde);
+      border-radius: 10px;
+      padding: 1.1rem 1.25rem;
+      display: none;
+    }
+    #resultado.visible { display: block; }
+    #resultado.error { border-color: #e2b4b4; background: #fff5f5; }
+    #resultado h2 { margin: 0 0 0.5rem; font-size: 1.15rem; }
+    #resultado .cadena {
+      display: inline-block;
+      background: var(--accento-suave);
+      color: var(--accento);
+      font-weight: 700;
+      padding: 0.2rem 0.55rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      font-size: 0.85rem;
+    }
+    .aviso {
+      margin: 0.75rem 0;
+      padding: 0.7rem 0.85rem;
+      background: var(--aviso-suave);
+      border-left: 3px solid var(--aviso);
+      border-radius: 4px;
+      color: #5c3a00;
+      font-size: 0.92rem;
+    }
+    .slot {
+      margin: 0.85rem 0;
+      padding: 0.85rem 1rem;
+      border: 2px solid var(--accento);
+      border-radius: 10px;
+      background: var(--accento-suave);
+    }
+    .slot strong { font-size: 1.25rem; color: var(--accento); }
+    .slot.siguiente { border-color: var(--aviso); background: var(--aviso-suave); }
+    .slot.siguiente strong { color: var(--aviso); }
+    .folio {
+      font-family: Consolas, monospace;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+    .plan { margin: 0.5rem 0; padding-left: 1.1rem; font-size: 0.92rem; }
+    .proceso { margin: 1rem 0 0; padding: 0; list-style: none; }
+    .proceso li {
+      position: relative;
+      padding: 0.85rem 0.85rem 0.85rem 3rem;
+      border: 1px solid var(--borde);
+      border-radius: 8px;
+      margin-bottom: 0.55rem;
+      background: #fafbfc;
+    }
+    .proceso .num {
+      position: absolute;
+      left: 0.75rem;
+      top: 0.85rem;
+      width: 1.6rem;
+      height: 1.6rem;
+      border-radius: 50%;
+      background: var(--accento);
+      color: #fff;
+      font-size: 0.8rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+    }
+    .proceso h3 { margin: 0 0 0.25rem; font-size: 0.98rem; }
+    .proceso p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .barras { margin-top: 0.65rem; }
+    .barra {
+      display: grid;
+      grid-template-columns: 9.5rem 1fr 3.2rem;
+      gap: 0.45rem;
+      align-items: center;
+      margin: 0.28rem 0;
+      font-size: 0.85rem;
+    }
+    .barra .pista {
+      height: 0.55rem;
+      background: #e4e9ee;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .barra .lleno {
+      height: 100%;
+      background: var(--accento);
+      border-radius: 999px;
+    }
+    .barra.descartada .lleno { background: #b0b8c0; }
+    .barra.descartada span:first-child { text-decoration: line-through; color: var(--muted); }
+    .descartados { margin: 0.5rem 0 0; padding-left: 1.1rem; color: var(--muted); font-size: 0.88rem; }
+    #resultado pre {
+      margin: 0.85rem 0 0;
+      padding: 0.75rem;
+      background: #f0f3f6;
+      border-radius: 6px;
+      overflow-x: auto;
+      font-size: 0.82rem;
+    }
+    .nota { color: var(--muted); font-size: 0.88rem; margin-top: 1rem; }
+    code { background: #e8eef3; padding: 0.1rem 0.3rem; border-radius: 4px; }
+    @media (max-width: 640px) {
+      form { grid-template-columns: 1fr; }
+      .barra { grid-template-columns: 7.5rem 1fr 2.8rem; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Recomendar cadena de frío</h1>
+    <p class="intro">
+      El formulario manda el pedido por <code>POST</code> a
+      <code>/cadena/api/recomendar/</code>. Abajo se ve el proceso: el modelo
+      sugiere probabilidades, las reglas descartan lo imposible (autonomía,
+      peso, volumen y temperatura del producto) y la estrategia de la cadena
+      arma el plan con el <strong>slot de entrega</strong>. Cada consulta se
+      guarda como pedido con un folio.
+    </p>
+
+    <form id="form-pedido">
+      <label class="ancho-completo">Modelo
+        <select name="modelo" id="modelo">
+          {% for m in modelos %}
+          <option value="{{ m.id }}" {% if not m.listo %}disabled{% endif %}
+            {% if m.id == "arbol" %}selected{% endif %}>
+            {{ m.nombre }}{% if not m.listo %} (aún no entrenado){% endif %}
+          </option>
+          {% endfor %}
+        </select>
+      </label>
+      <label>Distancia (km)
+        <input name="distancia_km" type="number" step="any" value="18.4" required>
+      </label>
+      <label>Peso (kg)
+        <input name="peso_kg" type="number" step="any" value="6.2" required>
+      </label>
+      <label>Volumen (L)
+        <input name="volumen_l" type="number" step="any" value="14.5" required>
+      </label>
+      <label>Temperatura requerida (°C, -25 a 8)
+        <input name="temp_requerida_c" type="number" step="any" min="-25" max="8" value="-18" required>
+      </label>
+      <label>Temperatura ambiente (°C, 10 a 40)
+        <input name="temperatura_ambiente_c" type="number" step="any" min="10" max="40" value="31" required>
+      </label>
+      <label>Número de artículos
+        <input name="num_articulos" type="number" min="1" value="7" required>
+      </label>
+      <label>Valor (MXN)
+        <input name="valor_mxn" type="number" step="any" value="1240" required>
+      </label>
+      <label>Hora de salida (7–22)
+        <input name="hora_salida" type="number" min="7" max="22" value="13" required>
+      </label>
+      <label>Contiene helado
+        <select name="contiene_helado">
+          <option value="0">No</option>
+          <option value="1" selected>Sí</option>
+        </select>
+      </label>
+      <label>Categoría
+        <select name="categoria">
+          <option value="helado" selected>helado</option>
+          <option value="carnes">carnes</option>
+          <option value="mariscos">mariscos</option>
+          <option value="lacteos">lacteos</option>
+          <option value="verduras_congeladas">verduras_congeladas</option>
+          <option value="comida_preparada">comida_preparada</option>
+        </select>
+      </label>
+      <label>Zona destino
+        <select name="zona_destino">
+          <option value="centro">centro</option>
+          <option value="periferia" selected>periferia</option>
+          <option value="rural">rural</option>
+        </select>
+      </label>
+      <label>Tráfico
+        <select name="trafico">
+          <option value="bajo">bajo</option>
+          <option value="medio" selected>medio</option>
+          <option value="alto">alto</option>
+        </select>
+      </label>
+
+      <div class="acciones">
+        <button type="submit" class="primario" id="btn-enviar">Recomendar cadena</button>
+        <button type="button" class="secundario" id="btn-lacteos">Ejemplo: lácteos (descarta hielo seco)</button>
+        <button type="button" class="secundario" id="btn-helado">Ejemplo: mariscos + helado a 31 °C</button>
+      </div>
+    </form>
+
+    <div id="resultado" aria-live="polite"></div>
+    <p class="nota">
+      API: <code>POST /cadena/api/recomendar/</code> con JSON (pueden mandar
+      <code>"productos": [{"id": 1, "cantidad": 2}]</code> para que el servidor
+      calcule peso, volumen y temperatura). Consulta:
+      <code>GET /cadena/api/pedidos/&lt;folio&gt;/</code>.
+    </p>
+  </main>
+
+  <script>
+    const form = document.getElementById("form-pedido");
+    const resultado = document.getElementById("resultado");
+    const btnEnviar = document.getElementById("btn-enviar");
+
+    const NUMERICOS = [
+      "distancia_km", "peso_kg", "volumen_l", "temp_requerida_c",
+      "temperatura_ambiente_c", "num_articulos", "valor_mxn", "hora_salida",
+      "contiene_helado",
+    ];
+
+    // Casos reales donde las reglas corrigen al modelo (ver docs/caso_correccion.md)
+    const EJEMPLO_LACTEOS = {
+      distancia_km: 28, peso_kg: 4, volumen_l: 4.2, temp_requerida_c: 4,
+      temperatura_ambiente_c: 30, num_articulos: 4, valor_mxn: 480,
+      hora_salida: 10, contiene_helado: "0",
+      categoria: "lacteos", zona_destino: "periferia", trafico: "alto",
+    };
+    const EJEMPLO_HELADO = {
+      distancia_km: 10, peso_kg: 7.9, volumen_l: 9.2, temp_requerida_c: 0,
+      temperatura_ambiente_c: 31, num_articulos: 7, valor_mxn: 1185,
+      hora_salida: 9, contiene_helado: "1",
+      categoria: "mariscos", zona_destino: "centro", trafico: "medio",
+    };
+
+    function leerPedido() {
+      const datos = Object.fromEntries(new FormData(form).entries());
+      NUMERICOS.forEach((campo) => { datos[campo] = Number(datos[campo]); });
+      return datos;
+    }
+
+    function barras(ranking, descartados) {
+      const fuera = new Set((descartados || []).map((d) => d.cadena));
+      return '<div class="barras">' + ranking.map((item) => {
+        const pct = Math.round(item.confianza * 100);
+        const clase = fuera.has(item.cadena) ? "barra descartada" : "barra";
+        return (
+          '<div class="' + clase + '">' +
+            "<span>" + item.cadena + "</span>" +
+            '<div class="pista"><div class="lleno" style="width:' + pct + '%"></div></div>' +
+            "<span>" + pct + "%</span>" +
+          "</div>"
+        );
+      }).join("") + "</div>";
+    }
+
+    function htmlProceso(cuerpo) {
+      return '<ol class="proceso">' + (cuerpo.proceso || []).map((paso) => {
+        let extra = "";
+        if (paso.ranking) extra += barras(paso.ranking, cuerpo.descartados);
+        if (paso.descartados && paso.descartados.length) {
+          extra += '<ul class="descartados">' + paso.descartados.map((d) =>
+            "<li><strong>" + d.cadena + "</strong> (" + Math.round(d.confianza * 100) +
+            "%): " + d.razon + "</li>"
+          ).join("") + "</ul>";
+        }
+        return (
+          "<li><span class=\"num\">" + paso.paso + "</span>" +
+          "<h3>" + paso.titulo + "</h3>" +
+          "<p>" + paso.detalle + "</p>" + extra + "</li>"
+        );
+      }).join("") + "</ol>";
+    }
+
+    function htmlPlan(plan) {
+      if (!plan) return "";
+      const slot = plan.slot;
+      return (
+        '<div class="slot' + (slot.dia_siguiente ? " siguiente" : "") + '">' +
+          "Slot de entrega: <strong>" + slot.texto + "</strong>" +
+          (slot.dia_siguiente
+            ? "<br>Se pasó al día siguiente porque terminaba después de las 21 h."
+            : "") +
+        "</div>" +
+        '<ul class="plan">' +
+          "<li>Traslado: <strong>" + plan.minutos + " min</strong> (margen de autonomía: " +
+            plan.margen_autonomia_min + " min)</li>" +
+          "<li>Empaque: " + plan.empaque + "</li>" +
+          "<li>Costo extra: $" + plan.costo_extra_mxn.toFixed(2) + " MXN</li>" +
+          "<li>Indicación: " + plan.indicacion + "</li>" +
+        "</ul>"
+      );
+    }
+
+    function mostrar(ok, titulo, cuerpo) {
+      resultado.className = "visible" + (ok ? "" : " error");
+      if (!ok) {
+        resultado.innerHTML =
+          "<h2>" + titulo + "</h2><p>" +
+          (cuerpo.error || JSON.stringify(cuerpo)) +
+          "</p><pre>" + JSON.stringify(cuerpo, null, 2) + "</pre>";
+        return;
+      }
+
+      const razon = cuerpo.descartados.length
+        ? cuerpo.descartados[0].razon
+        : "ninguna cadena era posible";
+      const aviso = cuerpo.corregido_por_reglas
+        ? '<div class="aviso">El modelo prefería <strong>' +
+          cuerpo.preferido_por_modelo +
+          "</strong>; las reglas lo corrigieron porque " + razon +
+          ". Eso es el patrón: el modelo sugiere, las reglas deciden.</div>"
+        : "";
+
+      resultado.innerHTML =
+        "<h2>" + titulo + "</h2>" +
+        '<p>Folio: <span class="folio">' + cuerpo.folio + "</span></p>" +
+        "<p>Modelo usado: <strong>" + cuerpo.modelo_nombre + "</strong></p>" +
+        '<p>Cadena final: <span class="cadena">' + cuerpo.cadena + "</span> (" +
+          Math.round(cuerpo.confianza * 100) + "% de confianza)</p>" +
+        "<p>" + cuerpo.motivo + "</p>" +
+        aviso +
+        htmlPlan(cuerpo.plan) +
+        "<h2>Proceso</h2>" +
+        htmlProceso(cuerpo) +
+        "<details><summary>JSON completo</summary><pre>" +
+        JSON.stringify(cuerpo, null, 2) + "</pre></details>";
+    }
+
+    form.addEventListener("submit", async (evento) => {
+      evento.preventDefault();
+      btnEnviar.disabled = true;
+      try {
+        const respuesta = await fetch("/cadena/api/recomendar/", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(leerPedido()),
+        });
+        const cuerpo = await respuesta.json();
+        if (!respuesta.ok) {
+          mostrar(false, "Error " + respuesta.status, cuerpo);
+        } else {
+          mostrar(true, "Sugerencia", cuerpo);
+        }
+      } catch (error) {
+        mostrar(false, "No se pudo llamar al servidor", { error: String(error) });
+      } finally {
+        btnEnviar.disabled = false;
+      }
+    });
+
+    function llenar(valores) {
+      Object.entries(valores).forEach(([campo, valor]) => {
+        form[campo].value = valor;
+      });
+      form.requestSubmit();
+    }
+
+    document.getElementById("btn-lacteos").addEventListener("click", () => {
+      llenar(EJEMPLO_LACTEOS);
+    });
+
+    document.getElementById("btn-helado").addEventListener("click", () => {
+      llenar(EJEMPLO_HELADO);
+    });
+  </script>
+</body>
+</html>

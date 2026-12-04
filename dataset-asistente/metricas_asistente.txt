@@ -1,0 +1,28 @@
+Exactitud (25 % de prueba, 83 preguntas): 0.795
+Validación cruzada 5 pliegues: 0.810 ± 0.060
+
+                 precision    recall  f1-score   support
+
+buscar_producto       0.68      0.87      0.76        15
+      despedida       1.00      0.33      0.50         6
+    duda_tienda       0.64      0.88      0.74         8
+          no_se       0.80      0.50      0.62         8
+ por_que_cadena       1.00      1.00      1.00        13
+pregunta_cadena       0.67      0.75      0.71         8
+  rastreo_folio       1.00      0.94      0.97        18
+         saludo       0.57      0.57      0.57         7
+
+       accuracy                           0.80        83
+      macro avg       0.79      0.73      0.73        83
+   weighted avg       0.82      0.80      0.79        83
+
+Matriz de confusión (filas = real, columnas = predicho):
+                 buscar_producto  despedida  duda_tienda  no_se  por_que_cadena  pregunta_cadena  rastreo_folio  saludo
+buscar_producto               13          0            0      1               0                0              0       1
+despedida                      1          2            1      0               0                0              0       2
+duda_tienda                    0          0            7      0               0                1              0       0
+no_se                          2          0            0      4               0                2              0       0
+por_que_cadena                 0          0            0      0              13                0              0       0
+pregunta_cadena                0          0            2      0               0                6              0       0
+rastreo_folio                  0          0            1      0               0                0             17       0
+saludo                         3          0            0      0               0                0              0       4

@@ -1,0 +1,14 @@
+{
+  "distancia_km": 28.5,
+  "peso_kg": 2.3,
+  "volumen_l": 2.3,
+  "temp_requerida_c": 3,
+  "temperatura_ambiente_c": 37,
+  "num_articulos": 2,
+  "valor_mxn": 345,
+  "hora_salida": 13,
+  "contiene_helado": 0,
+  "categoria": "carnes",
+  "zona_destino": "centro",
+  "trafico": "medio"
+}

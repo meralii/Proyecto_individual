@@ -1,0 +1,302 @@
+[
+  {
+    "model": "cadena.producto",
+    "pk": 1,
+    "fields": {
+      "nombre": "Helado de vainilla 1 L",
+      "categoria": "helado",
+      "temp_requerida_c": -20,
+      "peso_kg": 0.55,
+      "volumen_l": 1.1,
+      "precio_mxn": "89.00",
+      "contiene_helado": true,
+      "stock": 40,
+      "descripcion": "Helado cremoso de vainilla de Papantla, bote de 1 L."
+    }
+  },
+  {
+    "model": "cadena.producto",
+    "pk": 2,
+    "fields": {
+      "nombre": "Helado napolitano 4 L",
+      "categoria": "helado",
+      "temp_requerida_c": -20,
+      "peso_kg": 2.2,
+      "volumen_l": 4.3,
+      "precio_mxn": "239.00",
+      "contiene_helado": true,
+      "stock": 18,
+      "descripcion": "Fresa, chocolate y vainilla en presentación familiar."
+    }
+  },
+  {
+    "model": "cadena.producto",
+    "pk": 3,
+    "fields": {
+      "nombre": "Paletas de limón (caja 12)",
+      "categoria": "helado",
+      "temp_requerida_c": -22,
+      "peso_kg": 1.0,
+      "volumen_l": 2.0,
+      "precio_mxn": "129.00",
+      "contiene_helado": true,
+      "stock": 30,
+      "descripcion": "Paletas de agua de limón, caja con 12 piezas."
+    }
+  },
+  {
+    "model": "cadena.producto",
+    "pk": 4,
+    "fields": {
+      "nombre": "Sándwich de helado (6 pzas)",
+      "categoria": "helado",
+      "temp_requerida_c": -20,
+      "peso_kg": 0.6,
+      "volumen_l": 1.2,
+      "precio_mxn": "99.00",
+      "contiene_helado": true,
+      "stock": 25,
+      "descripcion": "Galleta de chocolate con helado de vainilla."
+    }
+  },
+  {
+    "model": "cadena.producto",
+    "pk": 5,
+    "fields": {
+      "nombre": "Arrachera marinada 1 kg",
+      "categoria": "carnes",
+      "temp_requerida_c": -18,
+      "peso_kg": 1.0,
+      "volumen_l": 1.4,
+      "precio_mxn": "329.00",
+      "contiene_helado": false,
+      "stock": 22,
+      "descripcion": "Arrachera de res marinada, empaque al vacío congelado."
+    }
+  },
+  {
+    "model": "cadena.producto",
+    "pk": 6,
+    "fields": {
+      "nombre": "Pechuga de pollo congelada 2 kg",
+      "categoria": "carnes",
+      "temp_requerida_c": -18,
+      "peso_kg": 2.0,
+      "volumen_l": 2.8,
+      "precio_mxn": "219.00",
+      "contiene_helado": false,
+      "stock": 35,
+      "descripcion": "Pechuga sin hueso IQF, bolsa resellable."
+    }
+  },
+  {
+    "model": "cadena.producto",
+    "pk": 7,
+    "fields": {
+      "nombre": "Molida de res fresca 1 kg",
+      "categoria": "carnes",
+      "temp_requerida_c": 2,
+      "peso_kg": 1.0,
+      "volumen_l": 1.2,
+      "precio_mxn": "169.00",
+      "contiene_helado": false,
+      "stock": 20,
+      "descripcion": "Carne molida 90/10, refrigerada (no congelar)."
+    }
+  },
+  {
+    "model": "cadena.producto",
+    "pk": 8,
+    "fields": {
+      "nombre": "Hamburguesas de res (10 pzas)",
+      "categoria": "carnes",
+      "temp_requerida_c": -18,
+      "peso_kg": 1.1,
+      "volumen_l": 1.8,
+      "precio_mxn": "189.00",
+      "contiene_helado": false,
+      "stock": 28,
+      "descripcion": "Medallones de res de 113 g, congelados."
+    }
+  },
+  {
+    "model": "cadena.producto",
+    "pk": 9,
+    "fields": {
+      "nombre": "Camarón U-21 pelado 1 kg",
+      "categoria": "mariscos",
+      "temp_requerida_c": -20,
+      "peso_kg": 1.0,
+      "volumen_l": 1.5,
+      "precio_mxn": "389.00",
+      "contiene_helado": false,
+      "stock": 15,
+      "descripcion": "Camarón crudo pelado y desvenado, glaseado."
+    }
+  },
+  {
+    "model": "cadena.producto",
+    "pk": 10,
+    "fields": {
+      "nombre": "Filete de tilapia 1 kg",
+      "categoria": "mariscos",
+      "temp_requerida_c": -18,
+      "peso_kg": 1.0,
+      "volumen_l": 1.4,
+      "precio_mxn": "159.00",
+      "contiene_helado": false,
+      "stock": 26,
+      "descripcion": "Filetes individuales congelados IQF."
+    }
+  },
+  {
+    "model": "cadena.producto",
+    "pk": 11,
+    "fields": {
+      "nombre": "Salmón fresco 500 g",
+      "categoria": "mariscos",
+      "temp_requerida_c": 1,
+      "peso_kg": 0.5,
+      "volumen_l": 0.8,
+      "precio_mxn": "259.00",
+      "contiene_helado": false,
+      "stock": 12,
+      "descripcion": "Lomo de salmón fresco refrigerado sobre hielo."
+    }
+  },
+  {
+    "model": "cadena.producto",
+    "pk": 12,
+    "fields": {
+      "nombre": "Leche entera 1 L (6 pzas)",
+      "categoria": "lacteos",
+      "temp_requerida_c": 4,
+      "peso_kg": 6.3,
+      "volumen_l": 6.6,
+      "precio_mxn": "159.00",
+      "contiene_helado": false,
+      "stock": 40,
+      "descripcion": "Leche pasteurizada, paquete de 6 litros."
+    }
+  },
+  {
+    "model": "cadena.producto",
+    "pk": 13,
+    "fields": {
+      "nombre": "Yogur griego natural 1 kg",
+      "categoria": "lacteos",
+      "temp_requerida_c": 4,
+      "peso_kg": 1.0,
+      "volumen_l": 1.1,
+      "precio_mxn": "89.00",
+      "contiene_helado": false,
+      "stock": 30,
+      "descripcion": "Yogur griego sin azúcar, bote de 1 kg."
+    }
+  },
+  {
+    "model": "cadena.producto",
+    "pk": 14,
+    "fields": {
+      "nombre": "Queso Oaxaca 1 kg",
+      "categoria": "lacteos",
+      "temp_requerida_c": 4,
+      "peso_kg": 1.0,
+      "volumen_l": 1.3,
+      "precio_mxn": "169.00",
+      "contiene_helado": false,
+      "stock": 18,
+      "descripcion": "Queso de hebra artesanal, refrigerado."
+    }
+  },
+  {
+    "model": "cadena.producto",
+    "pk": 15,
+    "fields": {
+      "nombre": "Mantequilla sin sal 450 g",
+      "categoria": "lacteos",
+      "temp_requerida_c": 5,
+      "peso_kg": 0.45,
+      "volumen_l": 0.5,
+      "precio_mxn": "79.00",
+      "contiene_helado": false,
+      "stock": 24,
+      "descripcion": "Mantequilla de leche de vaca, barra."
+    }
+  },
+  {
+    "model": "cadena.producto",
+    "pk": 16,
+    "fields": {
+      "nombre": "Mezcla de verduras 1 kg",
+      "categoria": "verduras_congeladas",
+      "temp_requerida_c": -18,
+      "peso_kg": 1.0,
+      "volumen_l": 1.8,
+      "precio_mxn": "59.00",
+      "contiene_helado": false,
+      "stock": 45,
+      "descripcion": "Zanahoria, chícharo, ejote y elote congelados."
+    }
+  },
+  {
+    "model": "cadena.producto",
+    "pk": 17,
+    "fields": {
+      "nombre": "Papas a la francesa 2 kg",
+      "categoria": "verduras_congeladas",
+      "temp_requerida_c": -18,
+      "peso_kg": 2.0,
+      "volumen_l": 3.5,
+      "precio_mxn": "99.00",
+      "contiene_helado": false,
+      "stock": 32,
+      "descripcion": "Papas precocidas para horno o freidora."
+    }
+  },
+  {
+    "model": "cadena.producto",
+    "pk": 18,
+    "fields": {
+      "nombre": "Brócoli congelado 500 g",
+      "categoria": "verduras_congeladas",
+      "temp_requerida_c": -18,
+      "peso_kg": 0.5,
+      "volumen_l": 1.0,
+      "precio_mxn": "45.00",
+      "contiene_helado": false,
+      "stock": 38,
+      "descripcion": "Floretes de brócoli IQF."
+    }
+  },
+  {
+    "model": "cadena.producto",
+    "pk": 19,
+    "fields": {
+      "nombre": "Lasaña boloñesa congelada 1 kg",
+      "categoria": "comida_preparada",
+      "temp_requerida_c": -18,
+      "peso_kg": 1.0,
+      "volumen_l": 1.6,
+      "precio_mxn": "149.00",
+      "contiene_helado": false,
+      "stock": 16,
+      "descripcion": "Lasaña lista para hornear, 4 porciones."
+    }
+  },
+  {
+    "model": "cadena.producto",
+    "pk": 20,
+    "fields": {
+      "nombre": "Tamales verdes refrigerados (6)",
+      "categoria": "comida_preparada",
+      "temp_requerida_c": 4,
+      "peso_kg": 0.9,
+      "volumen_l": 1.3,
+      "precio_mxn": "95.00",
+      "contiene_helado": false,
+      "stock": 20,
+      "descripcion": "Tamales de pollo en salsa verde, listos para calentar."
+    }
+  }
+]

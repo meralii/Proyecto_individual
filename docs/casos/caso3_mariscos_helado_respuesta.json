@@ -1,0 +1,138 @@
+{
+  "cadena": "camion_refrigerado",
+  "motivo": "árbol de decisión, confianza 0%; se descartó hielera_gel porque lleva helado con 31 °C de ambiente; solo hielo seco o camión lo mantienen sin derretirse",
+  "modelo": "arbol",
+  "modelo_nombre": "Árbol de decisión",
+  "preferido_por_modelo": "hielera_gel",
+  "confianza": 0.0,
+  "corregido_por_reglas": true,
+  "ranking": [
+    {
+      "cadena": "hielera_gel",
+      "confianza": 1.0
+    },
+    {
+      "cadena": "bolsa_termica",
+      "confianza": 0.0
+    },
+    {
+      "cadena": "camion_refrigerado",
+      "confianza": 0.0
+    },
+    {
+      "cadena": "hielo_seco",
+      "confianza": 0.0
+    }
+  ],
+  "descartados": [
+    {
+      "cadena": "hielera_gel",
+      "confianza": 1.0,
+      "razon": "lleva helado con 31 °C de ambiente; solo hielo seco o camión lo mantienen sin derretirse"
+    },
+    {
+      "cadena": "bolsa_termica",
+      "confianza": 0.0,
+      "razon": "el traslado (24 min + 15 de margen) supera la autonomía de 30 min"
+    }
+  ],
+  "proceso": [
+    {
+      "paso": 1,
+      "titulo": "Pedido recibido",
+      "detalle": "La vista valida los 12 campos (o los calcula desde el carrito) y se los pasa al adaptador."
+    },
+    {
+      "paso": 2,
+      "titulo": "El modelo (Árbol de decisión) calcula probabilidades",
+      "detalle": "predict_proba responde un porcentaje por cada cadena de frío. Todavía no se elige nada definitivo."
+    },
+    {
+      "paso": 3,
+      "titulo": "Ranking del modelo",
+      "detalle": "Prefiere hielera_gel (100%). Las demás quedan como alternativas.",
+      "ranking": [
+        {
+          "cadena": "hielera_gel",
+          "confianza": 1.0
+        },
+        {
+          "cadena": "bolsa_termica",
+          "confianza": 0.0
+        },
+        {
+          "cadena": "camion_refrigerado",
+          "confianza": 0.0
+        },
+        {
+          "cadena": "hielo_seco",
+          "confianza": 0.0
+        }
+      ]
+    },
+    {
+      "paso": 4,
+      "titulo": "Las reglas filtran lo imposible",
+      "detalle": "Se recorre el ranking de más a menos probable y se descarta cualquier cadena que rompa la autonomía, el peso, el volumen o la temperatura del producto (ni calentarlo ni congelarlo).",
+      "descartados": [
+        {
+          "cadena": "hielera_gel",
+          "confianza": 1.0,
+          "razon": "lleva helado con 31 °C de ambiente; solo hielo seco o camión lo mantienen sin derretirse"
+        },
+        {
+          "cadena": "bolsa_termica",
+          "confianza": 0.0,
+          "razon": "el traslado (24 min + 15 de margen) supera la autonomía de 30 min"
+        }
+      ]
+    },
+    {
+      "paso": 5,
+      "titulo": "Cadena de frío sugerida",
+      "detalle": "árbol de decisión, confianza 0%; se descartó hielera_gel porque lleva helado con 31 °C de ambiente; solo hielo seco o camión lo mantienen sin derretirse",
+      "cadena": "camion_refrigerado",
+      "corregido_por_reglas": true
+    },
+    {
+      "paso": 6,
+      "titulo": "La estrategia de la cadena arma el plan",
+      "detalle": "crear_cadena(\"camion_refrigerado\").planear(pedido) calcula minutos, empaque, costo extra y el slot de entrega. La vista solo ensambla la respuesta JSON y guarda el pedido."
+    }
+  ],
+  "plan": {
+    "cadena": "camion_refrigerado",
+    "minutos": 24,
+    "empaque": "caja de la unidad refrigerada (termoking) a la temperatura del producto",
+    "margen_autonomia_min": 1401,
+    "costo_extra_mxn": 290.0,
+    "indicacion": "registrar la temperatura de la caja al salir y al entregar",
+    "slot": {
+      "dia": "hoy",
+      "dia_siguiente": false,
+      "hora_inicio": 9,
+      "hora_fin": 11,
+      "inicio": "09:00",
+      "fin": "11:00",
+      "texto": "Hoy de 09:00 a 11:00"
+    },
+    "temperatura_caja_c": 0.0
+  },
+  "folio": "C2659C69",
+  "entradas": {
+    "distancia_km": 10.0,
+    "peso_kg": 7.9,
+    "volumen_l": 9.2,
+    "temp_requerida_c": 0.0,
+    "temperatura_ambiente_c": 31.0,
+    "num_articulos": 7.0,
+    "valor_mxn": 1185.0,
+    "hora_salida": 9.0,
+    "contiene_helado": 1.0,
+    "categoria": "mariscos",
+    "zona_destino": "centro",
+    "trafico": "medio"
+  },
+  "productos": [],
+  "creado": "2026-12-04T03:14:31.948645+00:00"
+}

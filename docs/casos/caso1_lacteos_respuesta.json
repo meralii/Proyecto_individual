@@ -1,0 +1,148 @@
+{
+  "cadena": "camion_refrigerado",
+  "motivo": "árbol de decisión, confianza 0%; se descartó hielo_seco porque el producto va a 4 °C y el hielo seco (-78 °C) lo congelaría",
+  "modelo": "arbol",
+  "modelo_nombre": "Árbol de decisión",
+  "preferido_por_modelo": "hielo_seco",
+  "confianza": 0.0,
+  "corregido_por_reglas": true,
+  "ranking": [
+    {
+      "cadena": "hielo_seco",
+      "confianza": 0.87
+    },
+    {
+      "cadena": "hielera_gel",
+      "confianza": 0.13
+    },
+    {
+      "cadena": "bolsa_termica",
+      "confianza": 0.0
+    },
+    {
+      "cadena": "camion_refrigerado",
+      "confianza": 0.0
+    }
+  ],
+  "descartados": [
+    {
+      "cadena": "hielo_seco",
+      "confianza": 0.87,
+      "razon": "el producto va a 4 °C y el hielo seco (-78 °C) lo congelaría"
+    },
+    {
+      "cadena": "hielera_gel",
+      "confianza": 0.13,
+      "razon": "el traslado (112 min + 15 de margen) supera la autonomía de 90 min"
+    },
+    {
+      "cadena": "bolsa_termica",
+      "confianza": 0.0,
+      "razon": "el traslado (112 min + 15 de margen) supera la autonomía de 30 min"
+    }
+  ],
+  "proceso": [
+    {
+      "paso": 1,
+      "titulo": "Pedido recibido",
+      "detalle": "La vista valida los 12 campos (o los calcula desde el carrito) y se los pasa al adaptador."
+    },
+    {
+      "paso": 2,
+      "titulo": "El modelo (Árbol de decisión) calcula probabilidades",
+      "detalle": "predict_proba responde un porcentaje por cada cadena de frío. Todavía no se elige nada definitivo."
+    },
+    {
+      "paso": 3,
+      "titulo": "Ranking del modelo",
+      "detalle": "Prefiere hielo_seco (87%). Las demás quedan como alternativas.",
+      "ranking": [
+        {
+          "cadena": "hielo_seco",
+          "confianza": 0.87
+        },
+        {
+          "cadena": "hielera_gel",
+          "confianza": 0.13
+        },
+        {
+          "cadena": "bolsa_termica",
+          "confianza": 0.0
+        },
+        {
+          "cadena": "camion_refrigerado",
+          "confianza": 0.0
+        }
+      ]
+    },
+    {
+      "paso": 4,
+      "titulo": "Las reglas filtran lo imposible",
+      "detalle": "Se recorre el ranking de más a menos probable y se descarta cualquier cadena que rompa la autonomía, el peso, el volumen o la temperatura del producto (ni calentarlo ni congelarlo).",
+      "descartados": [
+        {
+          "cadena": "hielo_seco",
+          "confianza": 0.87,
+          "razon": "el producto va a 4 °C y el hielo seco (-78 °C) lo congelaría"
+        },
+        {
+          "cadena": "hielera_gel",
+          "confianza": 0.13,
+          "razon": "el traslado (112 min + 15 de margen) supera la autonomía de 90 min"
+        },
+        {
+          "cadena": "bolsa_termica",
+          "confianza": 0.0,
+          "razon": "el traslado (112 min + 15 de margen) supera la autonomía de 30 min"
+        }
+      ]
+    },
+    {
+      "paso": 5,
+      "titulo": "Cadena de frío sugerida",
+      "detalle": "árbol de decisión, confianza 0%; se descartó hielo_seco porque el producto va a 4 °C y el hielo seco (-78 °C) lo congelaría",
+      "cadena": "camion_refrigerado",
+      "corregido_por_reglas": true
+    },
+    {
+      "paso": 6,
+      "titulo": "La estrategia de la cadena arma el plan",
+      "detalle": "crear_cadena(\"camion_refrigerado\").planear(pedido) calcula minutos, empaque, costo extra y el slot de entrega. La vista solo ensambla la respuesta JSON y guarda el pedido."
+    }
+  ],
+  "plan": {
+    "cadena": "camion_refrigerado",
+    "minutos": 112,
+    "empaque": "caja de la unidad refrigerada (termoking) a la temperatura del producto",
+    "margen_autonomia_min": 1313,
+    "costo_extra_mxn": 362.0,
+    "indicacion": "registrar la temperatura de la caja al salir y al entregar",
+    "slot": {
+      "dia": "hoy",
+      "dia_siguiente": false,
+      "hora_inicio": 12,
+      "hora_fin": 14,
+      "inicio": "12:00",
+      "fin": "14:00",
+      "texto": "Hoy de 12:00 a 14:00"
+    },
+    "temperatura_caja_c": 4.0
+  },
+  "folio": "FE5F81BD",
+  "entradas": {
+    "distancia_km": 28.0,
+    "peso_kg": 4.0,
+    "volumen_l": 4.2,
+    "temp_requerida_c": 4.0,
+    "temperatura_ambiente_c": 30.0,
+    "num_articulos": 4.0,
+    "valor_mxn": 480.0,
+    "hora_salida": 10.0,
+    "contiene_helado": 0.0,
+    "categoria": "lacteos",
+    "zona_destino": "periferia",
+    "trafico": "alto"
+  },
+  "productos": [],
+  "creado": "2026-12-04T03:14:31.924447+00:00"
+}

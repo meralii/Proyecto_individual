@@ -1,0 +1,14 @@
+{
+  "distancia_km": 10,
+  "peso_kg": 7.9,
+  "volumen_l": 9.2,
+  "temp_requerida_c": 0,
+  "temperatura_ambiente_c": 31,
+  "num_articulos": 7,
+  "valor_mxn": 1185,
+  "hora_salida": 9,
+  "contiene_helado": 1,
+  "categoria": "mariscos",
+  "zona_destino": "centro",
+  "trafico": "medio"
+}

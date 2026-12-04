@@ -1,0 +1,45 @@
+# --- Python / Django ---
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.coverage
+htmlcov/
+*.log
+.env
+.env.*
+frescos/db.sqlite3
+*.sqlite3-journal
+frescos/staticfiles/
+frescos/media/
+
+# --- Flutter / Dart ---
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+build/
+**/android/.gradle/
+**/android/local.properties
+**/android/captures/
+**/android/key.properties
+*.jks
+*.keystore
+**/ios/Pods/
+**/ios/Flutter/.last_build_id
+
+# --- IDEs ---
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+
+# --- Sistema operativo ---
+.DS_Store
+Thumbs.db
+desktop.ini

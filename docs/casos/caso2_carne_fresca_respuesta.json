@@ -1,0 +1,127 @@
+{
+  "cadena": "hielera_gel",
+  "motivo": "árbol de decisión, confianza 13%; se descartó hielo_seco porque el producto va a 3 °C y el hielo seco (-78 °C) lo congelaría",
+  "modelo": "arbol",
+  "modelo_nombre": "Árbol de decisión",
+  "preferido_por_modelo": "hielo_seco",
+  "confianza": 0.13,
+  "corregido_por_reglas": true,
+  "ranking": [
+    {
+      "cadena": "hielo_seco",
+      "confianza": 0.87
+    },
+    {
+      "cadena": "hielera_gel",
+      "confianza": 0.13
+    },
+    {
+      "cadena": "bolsa_termica",
+      "confianza": 0.0
+    },
+    {
+      "cadena": "camion_refrigerado",
+      "confianza": 0.0
+    }
+  ],
+  "descartados": [
+    {
+      "cadena": "hielo_seco",
+      "confianza": 0.87,
+      "razon": "el producto va a 3 °C y el hielo seco (-78 °C) lo congelaría"
+    }
+  ],
+  "proceso": [
+    {
+      "paso": 1,
+      "titulo": "Pedido recibido",
+      "detalle": "La vista valida los 12 campos (o los calcula desde el carrito) y se los pasa al adaptador."
+    },
+    {
+      "paso": 2,
+      "titulo": "El modelo (Árbol de decisión) calcula probabilidades",
+      "detalle": "predict_proba responde un porcentaje por cada cadena de frío. Todavía no se elige nada definitivo."
+    },
+    {
+      "paso": 3,
+      "titulo": "Ranking del modelo",
+      "detalle": "Prefiere hielo_seco (87%). Las demás quedan como alternativas.",
+      "ranking": [
+        {
+          "cadena": "hielo_seco",
+          "confianza": 0.87
+        },
+        {
+          "cadena": "hielera_gel",
+          "confianza": 0.13
+        },
+        {
+          "cadena": "bolsa_termica",
+          "confianza": 0.0
+        },
+        {
+          "cadena": "camion_refrigerado",
+          "confianza": 0.0
+        }
+      ]
+    },
+    {
+      "paso": 4,
+      "titulo": "Las reglas filtran lo imposible",
+      "detalle": "Se recorre el ranking de más a menos probable y se descarta cualquier cadena que rompa la autonomía, el peso, el volumen o la temperatura del producto (ni calentarlo ni congelarlo).",
+      "descartados": [
+        {
+          "cadena": "hielo_seco",
+          "confianza": 0.87,
+          "razon": "el producto va a 3 °C y el hielo seco (-78 °C) lo congelaría"
+        }
+      ]
+    },
+    {
+      "paso": 5,
+      "titulo": "Cadena de frío sugerida",
+      "detalle": "árbol de decisión, confianza 13%; se descartó hielo_seco porque el producto va a 3 °C y el hielo seco (-78 °C) lo congelaría",
+      "cadena": "hielera_gel",
+      "corregido_por_reglas": true
+    },
+    {
+      "paso": 6,
+      "titulo": "La estrategia de la cadena arma el plan",
+      "detalle": "crear_cadena(\"hielera_gel\").planear(pedido) calcula minutos, empaque, costo extra y el slot de entrega. La vista solo ensambla la respuesta JSON y guarda el pedido."
+    }
+  ],
+  "plan": {
+    "cadena": "hielera_gel",
+    "minutos": 68,
+    "empaque": "hielera rígida con 4 geles refrigerantes",
+    "margen_autonomia_min": 7,
+    "costo_extra_mxn": 38.45,
+    "indicacion": "geles congelados al menos 12 h antes; cerrar bien la tapa",
+    "slot": {
+      "dia": "hoy",
+      "dia_siguiente": false,
+      "hora_inicio": 14,
+      "hora_fin": 16,
+      "inicio": "14:00",
+      "fin": "16:00",
+      "texto": "Hoy de 14:00 a 16:00"
+    }
+  },
+  "folio": "F817B95B",
+  "entradas": {
+    "distancia_km": 28.5,
+    "peso_kg": 2.3,
+    "volumen_l": 2.3,
+    "temp_requerida_c": 3.0,
+    "temperatura_ambiente_c": 37.0,
+    "num_articulos": 2.0,
+    "valor_mxn": 345.0,
+    "hora_salida": 13.0,
+    "contiene_helado": 0.0,
+    "categoria": "carnes",
+    "zona_destino": "centro",
+    "trafico": "medio"
+  },
+  "productos": [],
+  "creado": "2026-12-04T03:14:31.936697+00:00"
+}
